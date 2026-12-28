@@ -1,19 +1,17 @@
-export type SymbolCategory =
-  | 'textiles'
-  | 'pottery'
-  | 'jewelry'
-  | 'tattoos'
-  | 'architecture'
-
-export type VerificationStatus = 'unverified' | 'researching' | 'verified'
-
 export interface SymbolMetadata {
   id: string
   name: string
-  category: SymbolCategory
+  kind: 'Letter' | 'Symbol' | 'Pattern'
+  category: string
+  region: string
   filePath: string
   description: string
-  region?: string
-  historicalSourceUrl?: string
-  verificationStatus: VerificationStatus
+  interpretation: string
+  source: string
+  sourceUrl: string
+  certainty: string
+  tags: string[]
+  amazighName?: string
+  tifinagh?: string
+  referenceImage?: string
 }
