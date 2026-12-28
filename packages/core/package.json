@@ -1,0 +1,19 @@
+{
+  "name": "@loom-icons/core",
+  "version": "0.1.0",
+  "description": "Documented Amazigh and North African SVG symbols and cultural metadata.",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    "./symbols/*": "./dist/symbols/*",
+    "./metadata.json": "./dist/metadata.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theurzil/loom.git",
+    "directory": "packages/core"
+  },
+  "scripts": {
+    "prepack": "node --experimental-strip-types build.mjs"
+  }
+}
