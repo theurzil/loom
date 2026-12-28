@@ -1,44 +1,81 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { symbols } from './data/symbols'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import Editor from './components/Editor.vue'
-const query = ref('')
-const type = ref('')
-const category = ref('')
-const region = ref('')
-const base = import.meta.env.BASE_URL
-const hash = ref(location.hash)
-function navigate() { hash.value = location.hash }
+import SymbolGallery from './components/SymbolGallery.vue'
+import { symbols } from './data/symbols'
+import './styles/gallery.css'
+
+const route = ref(location.hash)
+const isGallery = computed(() => ['', '#', '#symbols', '#/symbols'].includes(route.value))
+const isAbout = computed(() => ['#about', '#/about'].includes(route.value))
+const item = computed(() => symbols.find(symbol => route.value === '#/symbols/' + symbol.id))
+const main = ref<HTMLElement>()
+const dark = ref(localStorage.theme ? localStorage.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+
+async function navigate() {
+  route.value = location.hash
+  await nextTick()
+  main.value?.focus({ preventScroll: true })
+  window.scrollTo(0, 0)
+}
+
+function toggleTheme() {
+  dark.value = !dark.value
+  localStorage.theme = dark.value ? 'dark' : 'light'
+}
+
 onMounted(() => window.addEventListener('hashchange', navigate))
 onUnmounted(() => window.removeEventListener('hashchange', navigate))
-const item = computed(() => symbols.find(s => '#/symbols/' + s.id === hash.value))
-const results = computed(() => symbols.filter(s =>
-  (!type.value || s.kind === type.value) && (!region.value || s.region === region.value) &&
-  (!category.value || s.category === category.value) &&
-  [s.name,s.description,s.tifinagh,s.amazighName,...s.tags].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())))
-const dark = ref(localStorage.theme ? localStorage.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches)
-function toggle() { dark.value = !dark.value; localStorage.theme = dark.value ? 'dark' : 'light' }
 </script>
+
 <template>
-<div class="surface" :class="{ dark }"><div class="site-shell">
-<header class="site-header"><a class="wordmark" href="#">loom</a>
-<nav class="main-nav"><a href="#symbols">Symbols</a><a href="#about">About</a><a href="https://github.com/theurzil/loom">GitHub</a></nav>
-<button class="github-link" @click="toggle" :aria-pressed="dark">Dark mode</button></header>
-<main v-if="item" class="collection">
-<a href="#symbols">Back to collection</a><p class="eyebrow">{{ item.category }} / {{ item.kind }}</p>
-<h1>{{ item.name }}</h1><p>{{ item.description }}</p>
-<dl><dt>Documented region</dt><dd>{{ item.region }}</dd><dt>Interpretation</dt><dd>{{ item.interpretation }}</dd>
-<dt>Historical certainty</dt><dd>{{ item.certainty }}</dd><dt>Amazigh name</dt><dd>{{ item.amazighName ?? 'Unknown' }} {{ item.tifinagh }}</dd>
-<dt>Reference</dt><dd><a :href="item.sourceUrl">{{ item.source }}</a></dd></dl>
-<Editor :key="item.id" :item="item"/></main>
-<main v-else><section class="introduction"><h1>Amazigh symbols, made accessible.</h1>
-<p class="intro-copy">An open-source collection of traditional North African geometric motifs, available as SVGs.</p></section>
-<section id="symbols" class="collection"><h2>Explore the collection</h2>
-<div class="filters"><label>Search<input v-model="query" type="search" placeholder="Name or tag"></label>
-<label>Type<select v-model="type"><option value="">All types</option><option value="Symbol">Symbols</option><option value="Pattern">Patterns</option><option value="Letter">Letters</option></select></label>
-<label>Category<select v-model="category"><option value="">All categories</option><option v-for="c in new Set(symbols.map(s => s.category))" :key="c">{{ c }}</option></select></label>
-<label>Region<select v-model="region"><option value="">All regions</option><option v-for="r in new Set(symbols.map(s => s.region))" :key="r">{{ r }}</option></select></label></div>
-<div class="cards"><a v-for="s in results" :key="s.id" :href="'#/symbols/'+s.id"><img :src="base+s.filePath" width="88" height="88" alt=""><small>{{ s.kind }} / {{ s.category }}</small><strong>{{ s.name }}</strong></a></div>
-<p v-if="!results.length" role="status">No entries match these filters.</p></section></main>
-<footer id="about" class="site-footer"><strong>loom</strong> An open-source library of North African visual heritage.</footer></div></div>
+  <div class="surface" :class="{ dark }">
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="#/symbols" aria-label="Loom home">loom</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#/symbols" :aria-current="isGallery ? 'page' : undefined">Symbols</a>
+          <a href="#/about" :aria-current="isAbout ? 'page' : undefined">About</a>
+          <a href="https://github.com/theurzil/loom">GitHub</a>
+        </nav>
+        <button class="github-link" :aria-pressed="dark" @click="toggleTheme">Dark mode</button>
+      </header>
+      <main ref="main" tabindex="-1" class="browser-page">
+        <KeepAlive><SymbolGallery v-if="isGallery" /></KeepAlive>
+        <template v-if="item">
+          <a class="back-link" href="#/symbols">Back to symbols</a>
+          <header class="catalog-heading">
+            <span class="catalog-meta">{{ item.kind }} / {{ item.category }}</span>
+            <h1>{{ item.name }}</h1>
+            <p>{{ item.description }}</p>
+          </header>
+          <Editor :key="item.id" :item="item" />
+          <section class="catalog-info" aria-labelledby="source-heading">
+            <h2 id="source-heading">Cultural reference</h2>
+            <dl>
+              <dt>Documented region</dt><dd>{{ item.region }}</dd>
+              <dt>Interpretation</dt><dd>{{ item.interpretation }}</dd>
+              <dt>Historical certainty</dt><dd>{{ item.certainty }}</dd>
+              <dt>Amazigh name</dt><dd>{{ item.amazighName ?? 'Unknown' }}</dd>
+              <template v-if="item.tifinagh"><dt>Tifinagh</dt><dd>{{ item.tifinagh }}</dd></template>
+              <dt>Reference</dt><dd><a :href="item.sourceUrl">{{ item.source }}</a></dd>
+            </dl>
+          </section>
+        </template>
+        <section v-else-if="isAbout" class="catalog-heading">
+          <h1>Amazigh symbols, made accessible.</h1>
+          <p>An open-source collection of traditional North African geometric motifs, available as SVGs.</p>
+          <a class="back-link" href="#/symbols">Browse symbols</a>
+        </section>
+        <section v-else-if="!isGallery" class="catalog-heading">
+          <h1>Page not found</h1>
+          <a class="back-link" href="#/symbols">Back to symbols</a>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <strong>loom</strong>
+        <span>An open-source library of North African visual heritage.</span>
+      </footer>
+    </div>
+  </div>
 </template>
