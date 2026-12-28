@@ -1,4 +1,36 @@
 :root {
+  --line-body: 1.5;
+  --gallery-card-min: 13rem;
+  --gallery-preview-height: 9rem;
+  --gallery-filter-min: 12rem;
+  --gallery-art-size: 3.75rem;
+  --slider-track-height: .3rem;
+  --slider-thumb-size: 1.125rem;
+  --slider-thumb-border: 2px;
+  --radius-pill: 100vmax;
+  --preview-background: #eee8e5;
+  --editor-stroke: #241915;
+  --editor-fill: #ffffff;
+  --editor-accent: #9e3929;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --font-sm: .875rem;
+  --font-title: clamp(2.4rem, 6vw, 4rem);
+  --font-heading: clamp(1.5rem, 4vw, 2.25rem);
+  --tracking-title: -.05em;
+  --line-tight: 1.1;
+  --weight-bold: 700;
+  --control-height: 2.75rem;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --header-height: 4.75rem;
+  --section-space: clamp(2rem, 5vw, 4rem);
   --color-background: #ffffff;
   --color-card: #ffffff;
   --color-text: #241915;
@@ -12,4 +44,21 @@
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --transition: 160ms ease;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: #201b19;
+  --color-card: #2c2522;
+  --color-text: #f8f0ed;
+  --color-text-muted: #c7bab4;
+  --color-border: #554943;
+  --color-accent: #ffa48c;
+  --color-accent-subtle: #48312b;
+}
+
+:root, .dark {
+  --slider-track-color: var(--color-text-muted);
+  --slider-fill-color: var(--color-accent);
+  --slider-thumb-color: var(--color-card);
 }
