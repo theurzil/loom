@@ -4,5 +4,17 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   base: '/loom/',
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    {
+      name: 'pages-not-found',
+      enforce: 'post',
+      generateBundle(_, bundle) {
+        const page = bundle['index.html']
+        if (page?.type === 'asset') {
+          this.emitFile({ type: 'asset', fileName: '404.html', source: page.source })
+        }
+      },
+    },
+  ],
 })

@@ -6,7 +6,10 @@ import { symbols } from './data/symbols'
 import './styles/gallery.css'
 
 const route = ref(location.hash)
-const isGallery = computed(() => ['', '#', '#symbols', '#/symbols'].includes(route.value))
+const base = import.meta.env.BASE_URL
+const home = base + '#/symbols'
+const missingPath = ![base, base + 'index.html'].includes(location.pathname)
+const isGallery = computed(() => !missingPath && ['', '#', '#symbols', '#/symbols'].includes(route.value))
 const isAbout = computed(() => ['#about', '#/about'].includes(route.value))
 const item = computed(() => symbols.find(symbol => route.value === '#/symbols/' + symbol.id))
 const main = ref<HTMLElement>()
@@ -32,10 +35,10 @@ onUnmounted(() => window.removeEventListener('hashchange', navigate))
   <div class="surface" :class="{ dark }">
     <div class="site-shell">
       <header class="site-header">
-        <a class="wordmark" href="#/symbols" aria-label="Loom home">loom</a>
+        <a class="wordmark" :href="home" aria-label="Loom home"><span class="brand-art" aria-hidden="true"></span></a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#/symbols" :aria-current="isGallery ? 'page' : undefined">Symbols</a>
-          <a href="#/about" :aria-current="isAbout ? 'page' : undefined">About</a>
+          <a :href="home" :aria-current="isGallery ? 'page' : undefined">Symbols</a>
+          <a :href="base + '#/about'" :aria-current="isAbout ? 'page' : undefined">About</a>
           <a href="https://github.com/theurzil/loom">GitHub</a>
         </nav>
         <button class="github-link" :aria-pressed="dark" @click="toggleTheme">Dark mode</button>
@@ -68,8 +71,10 @@ onUnmounted(() => window.removeEventListener('hashchange', navigate))
           <a class="back-link" href="#/symbols">Browse symbols</a>
         </section>
         <section v-else-if="!isGallery" class="catalog-heading">
+          <p class="catalog-meta">404</p>
           <h1>Page not found</h1>
-          <a class="back-link" href="#/symbols">Back to symbols</a>
+          <p>This address does not match a page in the library.</p>
+          <a class="back-link" :href="home">Back to symbols</a>
         </section>
       </main>
       <footer class="site-footer">

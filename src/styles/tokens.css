@@ -1,4 +1,5 @@
 :root {
+  --brand-width: 6rem;
   --line-body: 1.5;
   --gallery-card-min: 13rem;
   --gallery-preview-height: 9rem;
