@@ -78,7 +78,7 @@ onUnmounted(() => window.removeEventListener('hashchange', navigate))
         </section>
       </main>
       <footer class="site-footer">
-        <strong>loom</strong>
+        <a class="wordmark" :href="home" aria-label="Loom home"><span class="brand-art" aria-hidden="true"></span></a>
         <span>An open-source library of North African visual heritage.</span>
       </footer>
     </div>
