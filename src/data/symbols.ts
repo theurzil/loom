@@ -12,6 +12,28 @@ const textile = {
 
 export const symbols: SymbolMetadata[] = [
   {
+    id: 'door-chevron', name: 'Painted door chevron', kind: 'Symbol',
+    category: 'Architecture', region: 'Morocco',
+    filePath: 'symbols/architecture/door-chevron.svg',
+    description: 'An angular painted mark isolated from wooden door decoration.',
+    interpretation: 'Unknown',
+    source: 'Pierre Bergé Museum of Berber Arts, English room guide, Doors, p. 34',
+    sourceUrl: 'https://www.jardinmajorelle.com/wp-content/uploads/2022/04/Qrcode_MPBAB_anglais.pdf#page=34',
+    certainty: 'The guide identifies painted chevrons. The angle and proportions are editorial.',
+    tags: ['wood', 'door', 'chevron'],
+  },
+  {
+    id: 'octagonal-medallion', name: 'Stepped octagonal medallion', kind: 'Symbol',
+    category: 'Textiles', region: 'High Atlas, Morocco',
+    filePath: 'symbols/textiles/octagonal-medallion.svg',
+    description: 'Nested outlines isolate the eight-sided central field of a wool rug.',
+    interpretation: 'Unknown',
+    source: 'Dar Si Said, High Atlas wool rug, 19th century, exhibition catalogue p. 13',
+    sourceUrl: 'https://fnm.ma/uploads/press-releases/brochurelessplendeursdelatlasvc_compressed_compressedcompressed-69002bf8b2366.pdf#page=13',
+    certainty: 'The central medallion is visible in the catalogue. The drawing simplifies its woven borders.',
+    tags: ['weaving', 'medallion', 'octagon'],
+  },
+  {
     id: 'latticed-triangle',
     name: 'Latticed triangle',
     category: 'Pottery',
