@@ -1,10 +1,19 @@
 <script setup lang="ts">
 import { computed, ref, reactive, onMounted } from 'vue'
 import type { SymbolMetadata } from '../types/symbol'
+import RangeSlider from './RangeSlider.vue'
 const props = defineProps<{item: SymbolMetadata}>()
 const paths = ref('')
 const notice = ref('')
-const defaults = {size:88, width:2, rotation:0, padding:0, opacity:1, radius:0, flipX:false, flipY:false, filled:false, stroke:'#241915', fill:'#ffffff', start:'#ffffff', end:'#9e3929', background:'Transparent', cap:'butt', join:'miter'}
+const tokens = getComputedStyle(document.documentElement)
+const tokenColor = (name: string) => tokens.getPropertyValue(name).trim()
+const defaults = {
+  size: 88, width: 2, rotation: 0, padding: 0, opacity: 1, radius: 0,
+  flipX: false, flipY: false, filled: false,
+  stroke: tokenColor('--editor-stroke'), fill: tokenColor('--editor-fill'),
+  start: tokenColor('--editor-fill'), end: tokenColor('--editor-accent'),
+  background: 'Transparent', cap: 'butt', join: 'miter',
+}
 const o = reactive({...defaults})
 onMounted(async () => {
   try {
@@ -46,12 +55,12 @@ function download() {
 </script>
 <template><section><h2>Customise SVG</h2><div class="preview" role="img" :aria-label="item.name" v-html="svg"></div>
 <div class="controls">
-<label>size {{ o.size }}<input type="range" v-model.number="o.size" min="8" max="512" step="1"></label>
-<label>Stroke width {{ o.width }}<input type="range" v-model.number="o.width" min="0" max="12" step="0.5"></label>
-<label>rotation {{ o.rotation }}<input type="range" v-model.number="o.rotation" min="0" max="360" step="1"></label>
-<label>padding {{ o.padding }}<input type="range" v-model.number="o.padding" min="0" max="40" step="1"></label>
-<label>opacity {{ o.opacity }}<input type="range" v-model.number="o.opacity" min="0" max="1" step="0.05"></label>
-<label>Background radius {{ o.radius }}<input type="range" v-model.number="o.radius" min="0" max="44" step="1"></label>
+<RangeSlider v-model="o.size" label="Icon size" :min="8" :max="512" unit="px" />
+<RangeSlider v-model="o.width" label="Stroke width" :min="0" :max="12" :step="0.5" />
+<RangeSlider v-model="o.rotation" label="Rotation" :min="0" :max="360" unit="°" />
+<RangeSlider v-model="o.padding" label="Padding" :min="0" :max="40" />
+<RangeSlider v-model="o.opacity" label="Opacity" :min="0" :max="1" :step="0.05" unit="%" />
+<RangeSlider v-model="o.radius" label="Background radius" :min="0" :max="44" />
 <label>stroke colour<input type="color" v-model="o.stroke"></label>
 <label>fill colour<input type="color" v-model="o.fill"></label>
 <label>start colour<input type="color" v-model="o.start"></label>
