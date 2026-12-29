@@ -2,8 +2,9 @@
 import { computed, ref } from 'vue'
 import { symbols } from '../data/symbols'
 import type { SymbolMetadata } from '../types/symbol'
+import SymbolCard from './SymbolCard.vue'
+import WovenPanel from './WovenPanel.vue'
 
-const base = import.meta.env.BASE_URL
 const query = ref('')
 const kind = ref<SymbolMetadata['kind'] | ''>('')
 const region = ref('')
@@ -39,13 +40,16 @@ function clearFilters() {
 
 <template>
   <section aria-labelledby="catalog-title">
-    <header class="catalog-heading">
-      <h1 id="catalog-title">Symbol library</h1>
-      <p>Browse documented Amazigh motifs, repeating patterns, and Tifinagh letters. Open a form to edit or export its SVG.</p>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1 id="catalog-title">Amazigh symbols, drawn from the record</h1>
+        <p>{{ symbols.length }} motifs, patterns and Tifinagh letters from tattoos, rugs, pottery and jewelry. Edit any SVG, turn it into a pattern, and see the page or object it came from.</p>
+      </div>
+      <WovenPanel />
     </header>
     <div class="catalog-search" role="search" aria-label="Search the symbol library">
       <label>Search
-        <input v-model="query" type="search" placeholder="Search names, regions, or tags">
+        <input v-model="query" type="search" placeholder="Try lozenge, tattoo, Rif or ⵣ">
       </label>
       <label>Category
         <select v-model="category"><option value="">All categories</option>
@@ -70,13 +74,7 @@ function clearFilters() {
     </div>
     <ul v-if="results.length" class="catalog-grid">
       <li v-for="symbol in results" :key="symbol.id">
-        <a class="catalog-card" :href="'#/symbols/' + symbol.id">
-          <span class="catalog-preview" aria-hidden="true">
-            <span class="catalog-art" :style="{ maskImage: 'url(' + base + symbol.filePath + ')' }"></span>
-          </span>
-          <strong>{{ symbol.name }}</strong>
-          <small>{{ symbol.kind }} / {{ symbol.category }}</small>
-        </a>
+        <SymbolCard :symbol="symbol" />
       </li>
     </ul>
     <p v-else class="catalog-empty">No matching forms. Try another search or clear your filters.</p>

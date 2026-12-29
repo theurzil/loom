@@ -15,7 +15,12 @@ body { margin: 0; font-family: var(--font-sans); line-height: var(--line-body); 
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+html { background: var(--color-background); }
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-background);
   min-height: var(--header-height);
   justify-content: space-between;
   padding-block: var(--space-2);
@@ -25,9 +30,13 @@ body { margin: 0; font-family: var(--font-sans); line-height: var(--line-body); 
 a { color: inherit; }
 .site-header a { text-decoration: none; }
 a:hover { color: var(--color-accent); }
+.main-nav { gap: var(--space-5); }
+.main-nav a { padding-block: var(--space-2); }
+.theme-toggle { font-size: var(--font-sm); }
+.theme-toggle[aria-pressed=true] { border-color: var(--color-accent); }
 .main-nav, .site-footer { color: var(--color-text-muted); font-size: var(--font-sm); }
 .site-footer { justify-content: space-between; padding-block: var(--space-6); border-top: var(--border-width) solid var(--color-border); }
-h1, h2, h3 { line-height: var(--line-tight); margin-block: 0 var(--space-3); }
+h1, h2, h3 { text-wrap: balance; line-height: var(--line-tight); margin-block: 0 var(--space-3); }
 h1, h2 { letter-spacing: var(--tracking-title); }
 h1 { font-size: var(--font-title); }
 h2 { font-size: var(--font-heading); }
@@ -42,9 +51,11 @@ button, select, input:not([type=range]):not([type=checkbox]) {
 }
 button { cursor: pointer; }
 button:hover { border-color: var(--color-accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+main:focus { outline: none; }
 :focus-visible { outline: var(--focus-width) solid var(--color-accent); outline-offset: var(--space-1); }
-.collection { padding-block: var(--section-space); }
-.preview { display: grid; place-items: center; background: var(--preview-background); min-height: var(--gallery-preview-height); padding: var(--space-4); border-radius: var(--radius-md); }
-.preview svg { max-width: 100%; height: auto; }
-.controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--gallery-filter-min)),1fr)); gap: var(--space-4); margin-block: var(--space-5); }
-.controls label { display: grid; gap: var(--space-1); }
+
+@media (max-width: 36rem) {
+  .site-header { row-gap: 0; }
+  .site-header .main-nav { order: 1; width: 100%; }
+}

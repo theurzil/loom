@@ -60,3 +60,114 @@
   border-radius: var(--radius-pill);
   background: var(--slider-thumb-color);
 }
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.editor-stage {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+  display: grid;
+  gap: var(--space-3);
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  height: clamp(16rem, 52vh, 32rem);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--preview-background) center;
+}
+
+.preview svg {
+  width: auto;
+  height: min(70%, 22rem);
+  aspect-ratio: 1;
+}
+
+.editor-actions,
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.primary {
+  border-color: var(--dye-madder);
+  background: var(--dye-madder);
+  color: #fff;
+}
+
+.editor-notice {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+}
+
+.segmented button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+}
+
+.controls,
+.controls fieldset,
+.controls label:not(.swatch, .check, .loom-slider label) {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.controls {
+  gap: var(--space-5);
+  font-size: var(--font-sm);
+}
+
+.controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.controls select { width: 100%; }
+
+.control-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.swatch,
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+}
+
+.swatch { justify-content: space-between; }
+
+.controls .swatch input {
+  width: 4rem;
+  height: 2.25rem;
+  padding: var(--space-1);
+}
+
+@media (max-width: 56rem) {
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .editor-stage { position: static; }
+  .preview { height: min(70vw, 24rem); }
+}
