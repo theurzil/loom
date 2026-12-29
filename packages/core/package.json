@@ -1,19 +1,38 @@
 {
   "name": "@loom-icons/core",
   "version": "0.1.0",
-  "description": "Documented Amazigh and North African SVG symbols and cultural metadata.",
-  "type": "module",
-  "files": ["dist"],
-  "exports": {
-    "./symbols/*": "./dist/symbols/*",
-    "./metadata.json": "./dist/metadata.json"
-  },
+  "description": "Documented Amazigh and North African SVG symbols, patterns and Tifinagh letters.",
+  "keywords": ["amazigh", "berber", "tifinagh", "icons", "svg", "symbols", "patterns", "morocco", "kabyle", "north-africa"],
+  "license": "MIT",
+  "author": "theurzil",
+  "homepage": "https://github.com/theurzil/loom#readme",
+  "bugs": "https://github.com/theurzil/loom/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/theurzil/loom.git",
     "directory": "packages/core"
   },
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./metadata": {
+      "types": "./dist/metadata.d.ts",
+      "default": "./dist/metadata.js"
+    },
+    "./metadata.json": "./dist/metadata.json",
+    "./symbols/*": "./dist/symbols/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
+    "build": "node --experimental-strip-types build.mjs",
     "prepack": "node --experimental-strip-types build.mjs"
   }
 }
