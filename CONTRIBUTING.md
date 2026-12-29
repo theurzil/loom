@@ -4,8 +4,8 @@ Find a museum object, academic publication or institutional catalogue. Record it
 
 Draw an original vector study in public/symbols under its material or writing category. Use an 88 by 88 viewBox, currentColor and a default stroke width of 2 where appropriate. Preserve significant proportions. Exclude scripts, external resources and raster images.
 
-Add one record in src/data/symbols.ts with a unique stable identifier. Choose Letter for a writing character, Symbol for a standalone motif and Pattern for a repeating arrangement. Record the source, certainty and any documented local name.
+Add one record in src/data/motifs.ts (letters live in src/data/letters.ts) with a unique stable identifier. Choose Letter for a writing character, Symbol for a standalone motif and Pattern for a repeating arrangement. Record the source, certainty and any documented local name.
 
 Include a reference image only with permission or a compatible licence. Record the creator, licence, attribution and source separately. Code licensing does not grant rights to museum photography.
 
-Before submission, check the SVG parses, the ID is unique, all required metadata is present, and the file path resolves. Compare the preview with the reference and explain simplifications. Run pnpm build. Request review of the geometry, cultural evidence and licensing.
+Before submission, check the SVG parses, the ID is unique, all required metadata is present, and the file path resolves. Compare the preview with the reference and explain simplifications. Run pnpm test and pnpm build. Request review of the geometry, cultural evidence and licensing.

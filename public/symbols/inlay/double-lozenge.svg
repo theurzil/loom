@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M44 4 60 24 44 44 28 24ZM44 44 60 64 44 84 28 64Z"/>
+  <path d="M44 12 53 24 44 36 35 24ZM44 52 53 64 44 76 35 64Z"/>
+  <circle cx="44" cy="24" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="44" cy="64" r="4" fill="currentColor" stroke="none"/>
+</svg>

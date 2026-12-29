@@ -33,7 +33,7 @@ const svg = computed(() => {
     `<rect width="88" height="88" rx="${o.radius}" fill="${solid ? o.start : 'url(#bg-'+props.item.id+')'}"/>`
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.size}" height="${o.size}" viewBox="0 0 88 88">
   ${bg}
-  <g stroke="${o.stroke}" fill="${o.filled ? o.fill : 'none'}" stroke-width="${o.width}" stroke-linecap="${o.cap}" stroke-linejoin="${o.join}" opacity="${o.opacity}" transform="translate(44 44) rotate(${o.rotation}) scale(${scale*(o.flipX?-1:1)} ${scale*(o.flipY?-1:1)}) translate(-44 -44)">
+  <g color="${o.stroke}" stroke="${o.stroke}" fill="${o.filled ? o.fill : 'none'}" stroke-width="${o.width}" stroke-linecap="${o.cap}" stroke-linejoin="${o.join}" opacity="${o.opacity}" transform="translate(44 44) rotate(${o.rotation}) scale(${scale*(o.flipX?-1:1)} ${scale*(o.flipY?-1:1)}) translate(-44 -44)">
     ${paths.value}
   </g>
 </svg>`
