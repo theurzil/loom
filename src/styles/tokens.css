@@ -1,10 +1,9 @@
 :root {
   --brand-width: 6rem;
   --line-body: 1.5;
-  --gallery-card-min: 13rem;
-  --gallery-preview-height: 9rem;
+  --gallery-card-min: 11.5rem;
   --gallery-filter-min: 12rem;
-  --gallery-art-size: 3.75rem;
+  --gallery-art-size: 56%;
   --slider-track-height: .3rem;
   --slider-thumb-size: 1.125rem;
   --slider-thumb-border: 2px;
@@ -21,10 +20,15 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --dye-madder: #9e3929;
+  --dye-indigo: #263f63;
+  --dye-saffron: #e0a23c;
+  --dye-slip: #f1ece8;
+  --dye-ink: #241915;
   --font-sm: .875rem;
-  --font-title: clamp(2.4rem, 6vw, 4rem);
+  --font-title: clamp(2.25rem, 5vw, 3.75rem);
   --font-heading: clamp(1.5rem, 4vw, 2.25rem);
-  --tracking-title: -.05em;
+  --tracking-title: -.035em;
   --line-tight: 1.1;
   --weight-bold: 700;
   --control-height: 2.75rem;
@@ -40,7 +44,7 @@
   --color-accent-subtle: #f8f0ed;
   --color-border: #e8e4e1;
   --font-sans: Geist, "Geist Sans", Inter, ui-sans-serif, system-ui, sans-serif;
-  --page-width: 1120px;
+  --page-width: 1280px;
   --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
@@ -59,7 +63,7 @@
 }
 
 :root, .dark {
-  --slider-track-color: var(--color-text-muted);
+  --slider-track-color: var(--color-border);
   --slider-fill-color: var(--color-accent);
   --slider-thumb-color: var(--color-card);
 }

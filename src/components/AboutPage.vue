@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import { symbols } from '../data/symbols'
+
+const html = '<img src="./lozenge.svg" width="88" height="88" alt="Woven lozenge">'
+const sources = [...new Map(symbols.map(symbol => [symbol.source.split(/, (?:vol|p|plate|frontispiece|annex|exhibition)\b/)[0], symbol.sourceUrl]))]
+</script>
+
+<template>
+  <article class="about">
+    <header class="catalog-heading">
+      <h1>About Loom</h1>
+      <p>Loom collects Amazigh motifs, patterns and Tifinagh letters as clean SVGs. Each drawing cites the museum object, catalogue or field record it came from.</p>
+    </header>
+    <section>
+      <h2>Use a symbol</h2>
+      <p>Open a form, adjust it, then download the SVG or copy it as Vue or React code. A downloaded file works like any other image:</p>
+      <pre tabindex="0"><code>{{ html }}</code></pre>
+      <p>For backgrounds, switch the editor to Pattern and copy the CSS. The tile repeats without a visible seam.</p>
+    </section>
+    <section>
+      <h2>How we treat meaning</h2>
+      <p>Many popular lists give one fixed meaning to each Amazigh symbol. The record is less certain. When a source explains a mark, we name who made that reading. When it does not, we write “Unknown”.</p>
+      <p>Some sources are colonial-era field records written by outsiders. They preserve the drawings, and their explanations are one view.</p>
+    </section>
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li v-for="[name, url] in sources" :key="name"><a :href="url">{{ name }}</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Contribute</h2>
+      <p>Corrections, local names and new motifs are welcome, above all from the communities they belong to. Start with the <a href="https://github.com/theurzil/loom/blob/master/CONTRIBUTING.md">contribution guide</a>.</p>
+    </section>
+  </article>
+</template>
