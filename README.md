@@ -1,5 +1,7 @@
 # Loom
 
+[Website](https://theurzil.github.io/loom/) · [npm](https://www.npmjs.com/package/@loom-icons/core)
+
 *Or: how I got tired of seeing my own culture sold as "tribal vector pack, free download"*
 
 ![Twelve symbols from Loom, including a Chaouia burnous tattoo, an Agadez cross and the letter yaz](docs/preview.svg)
@@ -39,7 +41,7 @@ So the rule here is simple. If a source explains a symbol, Loom tells you who sa
 
 **In the browser.** Pick a symbol, play with the color and the stroke, then copy it as SVG, Vue or React. There's also a Pattern mode that gives you a tile that repeats with no visible seam. That one is my favorite kind of rabbit hole.
 
-**In your code.** The package is `@loom-icons/core`. It's not on npm yet, but once it is:
+**In your code.** The package is [`@loom-icons/core`](https://www.npmjs.com/package/@loom-icons/core) on npm:
 
 ```sh
 npm install @loom-icons/core
