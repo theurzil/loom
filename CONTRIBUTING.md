@@ -4,7 +4,7 @@ Find a museum object, academic publication or institutional catalogue. Record it
 
 Draw an original vector study in public/symbols under its material or writing category. Use an 88 by 88 viewBox, currentColor and a default stroke width of 2 where appropriate. Preserve significant proportions. Exclude scripts, external resources and raster images.
 
-Add one record in src/data/motifs.ts (letters live in src/data/letters.ts) with a unique stable identifier. Choose Letter for a writing character, Symbol for a standalone motif and Pattern for a repeating arrangement. Record the source, certainty and any documented local name.
+Add one record in src/data/motifs.ts (Chaouia forms live in chaouia.ts, Tuareg forms in tuareg.ts and letters in letters.ts) with a unique stable identifier. Choose Letter for a writing character, Symbol for a standalone motif and Pattern for a repeating arrangement. Record the source, certainty and any documented local name.
 
 Include a reference image only with permission or a compatible licence. Record the creator, licence, attribution and source separately. Code licensing does not grant rights to museum photography.
 

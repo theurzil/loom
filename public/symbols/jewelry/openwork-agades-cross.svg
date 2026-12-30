@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+  <circle cx="44" cy="21" r="11"/>
+  <circle cx="44" cy="21" r="7"/>
+  <path d="M37 12 32 9M51 12 56 9M38 11 44 6 50 11"/>
+  <path d="M41 32C41 41 35 47 24 48V52C35 53 41 61 41 72H47C47 61 53 53 64 52V48C53 47 47 41 47 32"/>
+  <path d="M24 46 16 50 24 54ZM64 46 72 50 64 54ZM40 72 44 81 48 72Z" fill="currentColor" stroke="none"/>
+  <path d="M40 46H48V54H40Z"/>
+</svg>

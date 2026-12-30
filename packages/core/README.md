@@ -1,6 +1,6 @@
 # @loom-icons/core
 
-70 Amazigh motifs, patterns and Tifinagh letters as SVGs, each with its documented source. No dependencies.
+103 Amazigh motifs, patterns and Tifinagh letters as SVGs, each with its documented source. No dependencies.
 
 The package is not on npm yet. Until then, build a tarball and install it by path (see below).
 
