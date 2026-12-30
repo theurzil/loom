@@ -1,8 +1,10 @@
 # @loom-icons/core
 
-Real Amazigh symbols for your designs. Tattoos, textiles, pottery, jewelry and Tifinagh letters as clean SVGs, and every one tells you where it comes from.
+Real Amazigh symbols for your designs. Tattoos, textiles, pottery, jewelry and Tifinagh letters, as clean SVGs.
 
-Most "tribal" icon packs never say who made the mark or where. Here each symbol carries its region, its source and what is known about its meaning. When nobody recorded a meaning, it says "Unknown" instead of inventing one.
+I'm from the Atlas mountains and I grew up around these patterns. I got tired of finding them in "tribal" packs that never say who made them or where, so here every symbol comes with its region and its source.
+
+Some have a recorded meaning. A lot of them don't, and that's fine. Not everything needs one, this is art. When nobody wrote a meaning down, the record says "Unknown" instead of making one up.
 
 ```sh
 npm install @loom-icons/core
@@ -54,6 +56,6 @@ The same data is in `@loom-icons/core/metadata.json`. TypeScript types are inclu
 
 ## Something wrong?
 
-The drawings are simplified from books and museum objects, many recorded by outsiders. If you know a symbol from home and we got it wrong, [tell us](https://github.com/theurzil/loom/issues).
+The drawings are simplified from books and museum objects, and many of those were recorded by outsiders. If you grew up with a symbol and I got it wrong, [tell me](https://github.com/theurzil/loom/issues).
 
-MIT licensed.
+MIT licensed. Made by [Urzil](https://urzil.com).

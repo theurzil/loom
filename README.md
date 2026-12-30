@@ -1,43 +1,45 @@
 # Loom
 
-Amazigh symbols you can actually use, and actually trace back to where they came from.
+*Or: how I got tired of seeing my own culture sold as "tribal vector pack, free download"*
 
 ![Twelve symbols from Loom, including a Chaouia burnous tattoo, an Agadez cross and the letter yaz](docs/preview.svg)
 
-## Why this exists
+Loom is a library of real Amazigh symbols. Clean SVGs you can drop into your designs, and each one tells you where it comes from.
 
-Try to find an Amazigh symbol for a design. You will mostly get blurry screenshots, stock packs called "tribal", and charts that tell you this zigzag means water and that diamond means fertility. Almost none of them say who drew it, where, or how they know.
+## The why behind it
 
-That bothered me. These marks belonged to someone. A woman in the Aurès wore one on her forehead. A potter in Kabylia painted one on a bowl. A Tuareg shield carried one cut into the hide. They deserve better than "ethnic pattern, vector, free download".
+I'm from the Atlas mountains. I grew up around this stuff, the patterns, the shapes, all of it. It was just there, part of normal life, and I loved it long before I knew what an SVG was.
 
-So Loom does two simple things:
+Then I became a developer, and one day you want to use a pattern from your own culture in a design. So you search for it. And what do you get? Blurry screenshots, stock packs called "ethnic", and that one chart telling you this zigzag means water and that diamond means fertility. Who said that? Where? Nobody knows, but the chart looks very confident.
 
-1. **It gives you clean SVGs.** They take your colour, they scale, and they work in a logo, a website, a poster or a fabric print.
-2. **It tells you where each one comes from.** Every motif names its region and links to the book, museum object or catalogue behind it. Letters link to the Unicode proposal for Tifinagh.
+So I made the thing I wanted to find:
 
-## What is inside
+- **Clean SVGs.** They take your color, they scale, and they work in a logo, a website, a poster, whatever you're building.
+- **Real sources.** Every motif names its region and links to the book, catalogue or museum object behind it. The letters link to the Unicode proposal for Tifinagh.
+
+## "But what does it mean?"
+
+Honestly? Sometimes nothing. And that's fine.
+
+Not everything has to have a meaning. Sometimes a pattern is there because someone made it, and it was beautiful. This is art. Nobody asks a flower on a plate to explain itself, but somehow every Amazigh diamond has to be a secret message.
+
+And it's not just me saying it. Two researchers who studied Chaouia tattoos in the Aurès, back in the 1930s, wrote that some marks were made to heal or protect, and the others were decoration. Only decoration.
+
+So the rule here is simple. If a source explains a symbol, Loom tells you who said it. If nobody did, it says "Unknown". I'd rather leave it empty than make up a nice story.
+
+## What's inside
 
 - **Tattoos** from the Ait Yusi, Ait Nder and Ait Sadden in Morocco, and the Chaouia of the Aurès in Algeria
-- **Textiles** from the Middle and High Atlas
+- **Textiles** from the Middle and High Atlas (yes, home gets a mention)
 - **Pottery** from the Rif and Kabylia
 - **Jewelry, leather and metalwork**, including the Agadez cross and Tuareg shield designs from Niger
-- **Tifinagh**, 33 letters
+- **Tifinagh**, all 33 letters
 
-## About meaning
+## How to use it
 
-This is the part I care about most. When people ask "what does it mean?", the honest answer is often "nobody wrote it down".
+**In the browser.** Pick a symbol, play with the color and the stroke, then copy it as SVG, Vue or React. There's also a Pattern mode that gives you a tile that repeats with no visible seam. That one is my favorite kind of rabbit hole.
 
-Two researchers spent time with the Chaouia in the 1930s and published their tattoos in 1942. They found that some marks were made to heal or protect. Others were decoration, worn because they were beautiful. That is a real answer too.
-
-So when a source explains a symbol, Loom tells you who said it. When it does not, Loom says "Unknown". I would rather leave a gap than fill it with a nice story.
-
-The drawings are simplified by hand from the originals, and each record says what changed. Many of the sources were written by outsiders, some of them in colonial times. If your family wears, weaves or paints one of these and you know better than the book, please [open an issue](https://github.com/theurzil/loom/issues). You are the better source.
-
-## Use it
-
-**In the browser.** Pick a symbol, change its colour and weight, then copy it as SVG, Vue or React. Switch to Pattern to get a tile that repeats without a seam.
-
-**In your code.** The package is called `@loom-icons/core`. It is not on npm yet. Once it is:
+**In your code.** The package is `@loom-icons/core`. It's not on npm yet, but once it is:
 
 ```sh
 npm install @loom-icons/core
@@ -49,11 +51,11 @@ import { yaz, burnous, agadesCross } from '@loom-icons/core'
 document.querySelector('#logo').innerHTML = yaz
 ```
 
-More examples are in the [package README](packages/core/README.md).
+That's it. More examples in the [package README](packages/core/README.md).
 
-## Run it yourself
+## Run it on your machine
 
-You need Node 22.18 or newer and pnpm.
+You need Node 22.18 or newer, and pnpm.
 
 ```sh
 pnpm install
@@ -62,10 +64,18 @@ pnpm test     # checks every symbol has a clean SVG and a full record
 pnpm build    # type check and production build
 ```
 
-## Add a symbol
+## I probably got something wrong
 
-Many Amazigh peoples are still missing here: the Mozabites, the people of Siwa, Djerba, the Nafusa mountains, the Canary Islands and more. If you have a good source, I want it in. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+The drawings are simplified versions of the originals, and each record says what changed. A lot of the sources were written by outsiders, some of them in colonial times, so take their explanations as one point of view.
 
-## Licence
+If you grew up with one of these and you know better than the book, please [open an issue](https://github.com/theurzil/loom/issues). I trust you more than the book, to be honest.
 
-The code and drawings are [MIT](LICENSE), so use them freely, commercial work included. The books and museum photos we cite keep their own terms. If you use a symbol, saying where it comes from is not required, but it is a kind thing to do.
+And a lot is still missing: the Mozabites, Siwa, Djerba, the Nafusa mountains, the Canary Islands and more. If you have a good source, I want it in. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+
+## License
+
+[MIT](LICENSE). Use it for free, commercial work too. The books and museum photos keep their own terms.
+
+You don't have to say where a symbol comes from when you use it. But it would be nice.
+
+Made by [Urzil](https://urzil.com), from the Atlas.
