@@ -1,24 +1,36 @@
 # @loom-icons/core
 
-103 Amazigh motifs, patterns and Tifinagh letters as SVGs, each with its documented source. No dependencies.
+Real Amazigh symbols for your designs. Tattoos, textiles, pottery, jewelry and Tifinagh letters as clean SVGs, and every one tells you where it comes from.
 
-The package is not on npm yet. Until then, build a tarball and install it by path (see below).
+Most "tribal" icon packs never say who made the mark or where. Here each symbol carries its region, its source and what is known about its meaning. When nobody recorded a meaning, it says "Unknown" instead of inventing one.
 
-## Inline SVG
+```sh
+npm install @loom-icons/core
+```
 
-Every symbol is a tree-shakeable SVG string. Colour follows `currentColor`.
+## Use a symbol
+
+Each symbol is an SVG string. Import only what you need, your bundler drops the rest. It takes the text colour around it.
 
 ```js
-import { yaz, serratedMedallion } from '@loom-icons/core'
+import { yaz, burnous, agadesCross } from '@loom-icons/core'
 
 document.querySelector('#logo').innerHTML = yaz
 ```
 
-Vue: `<span v-html="yaz" />`. React: `<span dangerouslySetInnerHTML={{ __html: yaz }} />`.
+```vue
+<span v-html="yaz" />
+```
 
-Names are the symbol ids in camelCase, so `serrated-medallion` becomes `serratedMedallion`.
+```jsx
+<span dangerouslySetInnerHTML={{ __html: yaz }} />
+```
 
-## SVG files
+Names are the symbol ids in camelCase: `agades-cross` becomes `agadesCross`.
+
+If the symbol is not just decoration, give its wrapper `role="img"` and an `aria-label`.
+
+## Use the SVG files
 
 In a Vite app:
 
@@ -26,16 +38,22 @@ In a Vite app:
 import lozengeUrl from '@loom-icons/core/symbols/textiles/lozenge.svg?url'
 ```
 
-## Metadata
+## Know what you are using
 
 ```js
 import { symbols } from '@loom-icons/core/metadata'
 
-const tattoos = symbols.filter(symbol => symbol.category === 'Tattoos')
+const cross = symbols.find(symbol => symbol.id === 'agades-cross')
+cross.region         // 'Tuareg, Aïr, Niger'
+cross.source         // 'Francis Rodd, People of the Veil (1926), plate 37, no. 5'
+cross.interpretation // who explained it, and what they said
+cross.certainty      // what the drawing simplifies
 ```
 
-Each record has the name, region, source, interpretation and certainty. The same data is available as `@loom-icons/core/metadata.json`.
+The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included, and there are no dependencies.
 
-## Build a tarball
+## Something wrong?
 
-With Node 22.6 or newer, run `npm pack` in this directory, then `npm install ./loom-icons-core-0.1.0.tgz` in your project.
+The drawings are simplified from books and museum objects, many recorded by outsiders. If you know a symbol from home and we got it wrong, [tell us](https://github.com/theurzil/loom/issues).
+
+MIT licensed.
