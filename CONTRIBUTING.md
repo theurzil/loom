@@ -14,4 +14,4 @@ Before submission, check the SVG parses, the ID is unique, all required metadata
 
 Use [Conventional Commits](https://www.conventionalcommits.org). `fix:` bumps the patch version, `feat:` bumps the minor version, and `feat!:` marks a breaking change. Until 1.0.0, breaking changes bump the minor version too. Other types, such as `docs:` and `ci:`, do not trigger a release.
 
-release-please keeps a release pull request open with the next version and changelog. Merging it updates both package.json files, creates the tag and publishes the GitHub release. The site and @loom-icons/core share one version, because the package is built from the same symbols. Publishing to npm is a separate step: run npm publish in packages/core.
+release-please keeps a release pull request open with the next version and changelog. Merging it updates both package.json files, creates the tag and publishes the GitHub release. The site and @loom-icons/core share one version, because the package is built from the same symbols. Publishing to npm is a separate step: run npm stage publish in packages/core, then approve the version under Staged Packages on npmjs.com.
