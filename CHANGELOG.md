@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/theurzil/loom/compare/v0.1.0...v0.1.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* say Amazigh in the npm keywords and gun rosette record ([#13](https://github.com/theurzil/loom/issues/13)) ([3c810fe](https://github.com/theurzil/loom/commit/3c810fe742e8c43804c4591013499314b59e5b47))
+
 ## 0.1.0 (2026-12-30)
 
 
