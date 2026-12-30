@@ -331,7 +331,7 @@ export const motifs: SymbolMetadata[] = [
     filePath: 'symbols/inlay/gun-rosette.svg',
     description: 'Four petals around a central knob inside a double ring.',
     interpretation: 'Westermarck counted the four petals and centre as a five, used against the evil eye.',
-    certainty: 'The design is documented on a Berber gun. Region within Morocco is not given.',
+    certainty: 'The design is documented on an Amazigh gun. Region within Morocco is not given.',
     tags: ['gun', 'rosette', 'five', 'eye'],
   },
   {
