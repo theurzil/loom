@@ -2,7 +2,18 @@
   "name": "@loom-icons/core",
   "version": "0.1.0",
   "description": "Documented Amazigh and North African SVG symbols, patterns and Tifinagh letters.",
-  "keywords": ["amazigh", "berber", "tifinagh", "icons", "svg", "symbols", "patterns", "morocco", "kabyle", "north-africa"],
+  "keywords": [
+    "amazigh",
+    "berber",
+    "tifinagh",
+    "icons",
+    "svg",
+    "symbols",
+    "patterns",
+    "morocco",
+    "kabyle",
+    "north-africa"
+  ],
   "license": "MIT",
   "author": "theurzil",
   "homepage": "https://github.com/theurzil/loom#readme",
@@ -14,7 +25,9 @@
   },
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
