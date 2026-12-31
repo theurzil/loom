@@ -32,10 +32,13 @@ So the rule here is simple. If a source explains a symbol, Loom tells you who sa
 ## What's inside
 
 - **Tattoos** from the Ait Yusi, Ait Nder and Ait Sadden in Morocco, and the Chaouia of the Aurès in Algeria
-- **Textiles** from the Middle and High Atlas (yes, home gets a mention)
-- **Pottery** from the Rif and Kabylia
-- **Jewelry, leather and metalwork**, including the Agadez cross and Tuareg shield designs from Niger
+- **Textiles** from the Middle, High and Anti-Atlas (yes, home gets a mention), the Eastern Rif, and Tamezret in Tunisia
+- **Pottery** from Kabylia and the Rif, including the marks of the Beni Urriaguel, plus a vase from Tiddis in Algeria that is about 2,300 years old
+- **Doors, walls and a minbar** from the Anti-Atlas and Kabylia
+- **Jewelry, leather and metalwork**, including the Agadez cross and Tuareg shield designs from Niger, and fibulae from Tiznit and Haha
 - **Tifinagh**, all 33 letters of the standard alphabet by [IRCAM](https://www.ircam.ma), the Royal Institute of Amazigh Culture in Morocco. Tuareg Tifinagh is still missing
+
+Some figures show up in more than one place. When I could check it, the symbol's page says where else, with the source for each place.
 
 ## How to use it
 

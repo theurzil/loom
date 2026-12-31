@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M0 14H88M0 76H88M0 42Q18.63 35.46 22 16Q3.37 22.54 0 42ZM44 42Q40.63 22.54 22 16Q25.37 35.46 44 42ZM0 42L22 16L44 42M44 42Q62.63 35.46 66 16Q47.37 22.54 44 42ZM88 42Q84.63 22.54 66 16Q69.37 35.46 88 42ZM44 42L66 16L88 42"/>
+  <path d="M0 42H2V76H0ZM42 42H46V76H42ZM86 42H88V76H86Z" fill="currentColor" stroke="none"/>
+</svg>

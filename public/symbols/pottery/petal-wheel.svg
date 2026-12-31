@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M8 8H80V80H8Z"/>
+  <path d="M8 8H80V80H8ZM9 44a35 35 0 1 0 70 0a35 35 0 1 0 -70 0Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+  <path d="M54 44Q62.5 49.2 71 44Q62.5 38.8 54 44ZM51.07 51.07Q53.4 60.76 63.09 63.09Q60.76 53.4 51.07 51.07ZM44 54Q38.8 62.5 44 71Q49.2 62.5 44 54ZM36.93 51.07Q27.24 53.4 24.91 63.09Q34.6 60.76 36.93 51.07ZM34 44Q25.5 38.8 17 44Q25.5 49.2 34 44ZM36.93 36.93Q34.6 27.24 24.91 24.91Q27.24 34.6 36.93 36.93ZM44 34Q49.2 25.5 44 17Q38.8 25.5 44 34ZM51.07 36.93Q60.76 34.6 63.09 24.91Q53.4 27.24 51.07 36.93Z" fill="currentColor" stroke="none"/>
+</svg>

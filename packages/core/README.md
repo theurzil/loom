@@ -74,6 +74,10 @@ cross.region         // 'Tuareg, Aïr, Niger'
 cross.source         // 'Francis Rodd, People of the Veil (1926), plate 37, no. 5'
 cross.interpretation // who explained it, and what they said
 cross.certainty      // what the drawing simplifies
+
+const chessboard = symbols.find(symbol => symbol.id === 'chessboard')
+chessboard.region      // 'Kabylia, Algeria'
+chessboard.alsoFoundIn // the same figure elsewhere: [{ category: 'Pottery', region: 'Al Hoceima, Rif, Morocco', source, sourceUrl }]
 ```
 
 The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included. There are no dependencies, React and Vue are only needed if you use their components.

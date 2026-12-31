@@ -71,6 +71,10 @@ onUnmounted(() => window.removeEventListener('hashchange', navigate))
             <h2 id="source-heading">Cultural reference</h2>
             <dl>
               <dt>Documented region</dt><dd>{{ item.region }}</dd>
+              <template v-if="item.alsoFoundIn">
+                <dt>Also found in</dt>
+                <dd><div v-for="place in item.alsoFoundIn" :key="place.category + place.region">{{ place.category }}, {{ place.region }}. <a :href="place.sourceUrl">{{ place.source }}</a></div></dd>
+              </template>
               <dt>Interpretation</dt><dd>{{ item.interpretation }}</dd>
               <dt>Historical certainty</dt><dd>{{ item.certainty }}</dd>
               <dt>Amazigh name</dt><dd>{{ item.amazighName ?? 'Unknown' }}</dd>

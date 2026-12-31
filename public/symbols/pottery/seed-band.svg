@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M0 14Q11 36 22 14Q33 36 44 14Q55 36 66 14Q77 36 88 14ZM0 74Q11 52 22 74Q33 52 44 74Q55 52 66 74Q77 52 88 74ZM2 44Q11 53 20 44Q11 35 2 44ZM24 44Q33 53 42 44Q33 35 24 44ZM46 44Q55 53 64 44Q55 35 46 44ZM68 44Q77 53 86 44Q77 35 68 44Z" fill="currentColor" stroke="none"/>
+  <path d="M0 14H88M0 74H88"/>
+  <circle cx="0" cy="34" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="0" cy="54" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="11" cy="36" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="11" cy="52" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="22" cy="34" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="22" cy="54" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="33" cy="36" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="33" cy="52" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="44" cy="34" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="44" cy="54" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="55" cy="36" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="55" cy="52" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="66" cy="34" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="66" cy="54" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="77" cy="36" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="77" cy="52" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="88" cy="34" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="88" cy="54" r="1.5" fill="currentColor" stroke="none"/>
+</svg>

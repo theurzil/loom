@@ -1,4 +1,5 @@
 import type { SymbolMetadata } from '../types/symbol.ts'
+import { naji } from './sources.ts'
 
 const aures = (page: number, figure: string) => ({
   source: `T. Rivière and J. Faublée, Les tatouages des Chaouia de l’Aurès (1942), p. ${page}, ${figure}`,
@@ -49,6 +50,9 @@ export const chaouia: SymbolMetadata[] = [
     certainty: 'Drawn among the variants of the cross, fly and sun marks. Matching it to the cross is our reading.',
     tags: ['tattoo', 'cross', 'dots', 'bird'],
     amazighName: 'ter',
+    alsoFoundIn: [
+      { category: 'Textiles', region: 'Tamezret, Tunisia', ...naji(36, 'III d') },
+    ],
   },
   {
     ...women, ...aures(74, 'fig. 14 B'),

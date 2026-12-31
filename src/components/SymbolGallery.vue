@@ -15,17 +15,18 @@ const kinds = [
   { value: 'Pattern', label: 'Patterns' },
   { value: 'Letter', label: 'Letters' },
 ] as const
-const regions = [...new Set(symbols.map(symbol => symbol.region))].sort()
+const regionsOf = (symbol: SymbolMetadata) => [symbol.region, ...(symbol.alsoFoundIn ?? []).map(place => place.region)]
+const regions = [...new Set(symbols.flatMap(regionsOf))].sort()
 const categories = [...new Set(symbols.map(symbol => symbol.category))].sort()
 const filtered = computed(() => Boolean(query.value || kind.value || category.value || region.value))
 const results = computed(() => {
   const words = query.value.trim().toLowerCase().split(/\s+/)
   return symbols.filter(symbol => {
     const text = [symbol.name, symbol.description, symbol.tifinagh, symbol.amazighName,
-      symbol.category, symbol.kind, symbol.region, ...symbol.tags].join(' ').toLowerCase()
+      symbol.category, symbol.kind, ...regionsOf(symbol), ...symbol.tags].join(' ').toLowerCase()
     return (!kind.value || symbol.kind === kind.value)
       && (!category.value || symbol.category === category.value)
-      && (!region.value || symbol.region === region.value)
+      && (!region.value || regionsOf(symbol).includes(region.value))
       && words.every(word => text.includes(word))
   })
 })
