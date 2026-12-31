@@ -1,4 +1,5 @@
 import type { SymbolMetadata } from '../types/symbol.ts'
+import { burillo, naji, ricard } from './sources.ts'
 
 const westermarck = (page: number, figure: string) => ({
   source: `Edward Westermarck, Ritual and Belief in Morocco, vol. 1 (1926), p. ${page}, ${figure}`,
@@ -207,6 +208,9 @@ export const motifs: SymbolMetadata[] = [
     filePath: 'symbols/textiles/feathered-zigzag.svg',
     description: 'A single zigzag crossed by upright strokes.',
     tags: ['weaving', 'rug', 'zigzag', 'band', 'feather'],
+    alsoFoundIn: [
+      { category: 'Tattoos', region: 'Morocco', ...naji(36, 'III b') },
+    ],
   },
   {
     ...westermarck(453, 'fig. 70'),
@@ -230,6 +234,9 @@ export const motifs: SymbolMetadata[] = [
     description: 'Nested lozenges around a chequered core.',
     certainty: 'The dotted check at the centre of the dish is drawn as solid squares.',
     tags: ['ceramics', 'lozenge', 'check'],
+    alsoFoundIn: [
+      { category: 'Textiles', region: 'Tamezret, Tunisia', ...naji(36, 'III d') },
+    ],
   },
   {
     ...libyanNotes('frontispiece fig. 1', 8),
@@ -270,6 +277,9 @@ export const motifs: SymbolMetadata[] = [
     description: 'A framed grid of alternating solid and open squares.',
     certainty: 'The centre of a painted bowl. Cell count is regularised to six by six.',
     tags: ['ceramics', 'check', 'squares', 'grid'],
+    alsoFoundIn: [
+      { category: 'Pottery', region: 'Al Hoceima, Rif, Morocco', ...burillo('p. 22, fig. 12', 23) },
+    ],
   },
   {
     ...libyanNotes('plate XIII, fig. 12', 101),
@@ -280,6 +290,9 @@ export const motifs: SymbolMetadata[] = [
     description: 'Concentric lozenges from the centre of a footed bowl.',
     certainty: 'The lozenges are documented. Line spacing is editorial.',
     tags: ['ceramics', 'lozenge', 'concentric'],
+    alsoFoundIn: [
+      { category: 'Textiles', region: 'Ait Ouaouzguite, Sirwa, Morocco', ...ricard('XIX', 26) },
+    ],
   },
   {
     ...libyanNotes('plate XIII, fig. 4', 101),
@@ -369,6 +382,9 @@ export const motifs: SymbolMetadata[] = [
     sourceUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Libyan_notes_%28IA_cu31924028714370%29.pdf#page=95',
     certainty: 'The source describes the lattice. Spacing and proportions are editorial.',
     tags: ['ceramics','crosshatching','lattice'],
+    alsoFoundIn: [
+      { category: 'Textiles', region: 'Ait Ouaouzguite, Sirwa, Morocco', ...ricard('XIX', 26) },
+    ],
   },
   {
     id: 'crossbar-band',
@@ -417,10 +433,16 @@ export const motifs: SymbolMetadata[] = [
     ...textile, id: 'lozenge', name: 'Woven lozenge', kind: 'Symbol',
     filePath: 'symbols/textiles/lozenge.svg',
     description: 'An isolated diamond outline from the vocabulary of the woven field.',
+    alsoFoundIn: [
+      { category: 'Textiles', region: 'Ait Yusi, Middle Atlas, Morocco', ...ricard('III', 10) },
+    ],
   },
   {
     ...textile, id: 'zigzag', name: 'Woven zigzag', kind: 'Pattern',
     filePath: 'symbols/textiles/zigzag.svg',
     description: 'A repeat of alternating diagonal strokes, simplified from the rug’s zigzags.',
+    alsoFoundIn: [
+      { category: 'Textiles', region: 'Ait Ouaouzguite, Sirwa, Morocco', ...ricard('XIX', 26) },
+    ],
   },
 ]

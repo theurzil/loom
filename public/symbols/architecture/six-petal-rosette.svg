@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+  <circle cx="44" cy="44" r="38"/>
+  <circle cx="44" cy="44" r="32"/>
+  <path d="M44 44A32 32 0 0 1 71.71 60A32 32 0 0 1 44 44ZM44 44A32 32 0 0 1 44 76A32 32 0 0 1 44 44ZM44 44A32 32 0 0 1 16.29 60A32 32 0 0 1 44 44ZM44 44A32 32 0 0 1 16.29 28A32 32 0 0 1 44 44ZM44 44A32 32 0 0 1 44 12A32 32 0 0 1 44 44ZM44 44A32 32 0 0 1 71.71 28A32 32 0 0 1 44 44Z" fill="currentColor" stroke="none"/>
+</svg>

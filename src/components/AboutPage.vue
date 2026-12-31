@@ -2,7 +2,7 @@
 import { symbols } from '../data/symbols'
 
 const html = '<img src="./lozenge.svg" width="88" height="88" alt="Woven lozenge">'
-const sources = [...new Map(symbols.map(symbol => [symbol.source.split(/, (?:vol|p|plate|frontispiece|annex|exhibition)\b/)[0], symbol.sourceUrl]))]
+const sources = [...new Map(symbols.flatMap(symbol => [symbol, ...(symbol.alsoFoundIn ?? [])]).map(({ source, sourceUrl }) => [source.split(/, (?:vol|p|plate|frontispiece|annex|exhibition)\b/)[0], sourceUrl]))]
 </script>
 
 <template>
