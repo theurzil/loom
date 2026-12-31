@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/theurzil/loom/compare/v0.2.0...v0.3.0) (2026-12-31)
+
+
+### Features
+
+* add 59 Amazigh symbols from Rif pottery, jewelry and architecture ([#20](https://github.com/theurzil/loom/issues/20)) ([36b9730](https://github.com/theurzil/loom/commit/36b9730bbcfd01ae9c446eabd08f183f581b2b80))
+* serve the site on loomicons.com too ([#22](https://github.com/theurzil/loom/issues/22)) ([e8879a9](https://github.com/theurzil/loom/commit/e8879a94b32f40f11debf20204fbc69d1ee08055))
+
+
+### Bug Fixes
+
+* show shared symbols when filtering by category or region ([#23](https://github.com/theurzil/loom/issues/23)) ([a6963c9](https://github.com/theurzil/loom/commit/a6963c9e7b78f296c68afcb9d99d04ac682be500))
+
 ## [0.2.0](https://github.com/theurzil/loom/compare/v0.1.2...v0.2.0) (2026-12-31)
 
 
