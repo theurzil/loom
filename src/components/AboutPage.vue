@@ -33,5 +33,9 @@ const sources = [...new Map(symbols.flatMap(symbol => [symbol, ...(symbol.alsoFo
       <h2>Contribute</h2>
       <p>Corrections, local names and new motifs are welcome, above all from the communities they belong to. Start with the <a href="https://github.com/theurzil/loom/blob/master/CONTRIBUTING.md">contribution guide</a>.</p>
     </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Not on GitHub? Write to me at <a href="mailto:contact@urzil.com">contact@urzil.com</a>. If a symbol is wrong, or you know its name at home, I want to hear it.</p>
+    </section>
   </article>
 </template>
