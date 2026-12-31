@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0](https://github.com/theurzil/loom/compare/v0.1.2...v0.2.0) (2026-12-31)
+
+
+### Features
+
+* add React and Vue components ([#18](https://github.com/theurzil/loom/issues/18)) ([fa70a1c](https://github.com/theurzil/loom/commit/fa70a1cc475d8fdaa1ce3138ff3c2594efa3541c))
+* show a toast when a symbol is copied ([fa70a1c](https://github.com/theurzil/loom/commit/fa70a1cc475d8fdaa1ce3138ff3c2594efa3541c))
+* use the primary colour for the logo and titles ([fa70a1c](https://github.com/theurzil/loom/commit/fa70a1cc475d8fdaa1ce3138ff3c2594efa3541c))
+
 ## [0.1.2](https://github.com/theurzil/loom/compare/v0.1.1...v0.1.2) (2026-12-31)
 
 
