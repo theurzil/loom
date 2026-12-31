@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/theurzil/loom/compare/v0.1.1...v0.1.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* credit IRCAM for the Tifinagh letters ([#16](https://github.com/theurzil/loom/issues/16)) ([6a66c70](https://github.com/theurzil/loom/commit/6a66c70fb7ba0aaabc854754d09d00d701a62f75))
+
 ## [0.1.1](https://github.com/theurzil/loom/compare/v0.1.0...v0.1.1) (2026-12-30)
 
 
