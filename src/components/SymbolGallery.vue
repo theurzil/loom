@@ -15,19 +15,22 @@ const kinds = [
   { value: 'Pattern', label: 'Patterns' },
   { value: 'Letter', label: 'Letters' },
 ] as const
-const regionsOf = (symbol: SymbolMetadata) => [symbol.region, ...(symbol.alsoFoundIn ?? []).map(place => place.region)]
-const regions = [...new Set(symbols.flatMap(regionsOf))].sort()
-const categories = [...new Set(symbols.map(symbol => symbol.category))].sort()
+const placesOf = (symbol: SymbolMetadata) => [symbol, ...(symbol.alsoFoundIn ?? [])]
+const regions = [...new Set(symbols.flatMap(placesOf).map(place => place.region))].sort()
+const categories = [...new Set(symbols.flatMap(placesOf).map(place => place.category))].sort()
 const filtered = computed(() => Boolean(query.value || kind.value || category.value || region.value))
 const results = computed(() => {
   const words = query.value.trim().toLowerCase().split(/\s+/)
-  return symbols.filter(symbol => {
-    const text = [symbol.name, symbol.description, symbol.tifinagh, symbol.amazighName,
-      symbol.category, symbol.kind, ...regionsOf(symbol), ...symbol.tags].join(' ').toLowerCase()
-    return (!kind.value || symbol.kind === kind.value)
-      && (!category.value || symbol.category === category.value)
-      && (!region.value || regionsOf(symbol).includes(region.value))
-      && words.every(word => text.includes(word))
+  return symbols.flatMap(symbol => {
+    const places = placesOf(symbol)
+    // "Middle Atlas, Morocco" also covers "Ait Yusi, Middle Atlas, Morocco"
+    const place = places.find(({ category: type, region: name }) =>
+      (!category.value || type === category.value)
+      && (!region.value || name === region.value || name.endsWith(' ' + region.value)))
+    const text = [symbol.name, symbol.description, symbol.tifinagh, symbol.amazighName, symbol.kind,
+      ...places.flatMap(({ category, region }) => [category, region]), ...symbol.tags].join(' ').toLowerCase()
+    return place && (!kind.value || symbol.kind === kind.value) && words.every(word => text.includes(word))
+      ? [{ symbol, place }] : []
   })
 })
 
@@ -74,8 +77,8 @@ function clearFilters() {
       </div>
     </div>
     <ul v-if="results.length" class="catalog-grid">
-      <li v-for="symbol in results" :key="symbol.id">
-        <SymbolCard :symbol="symbol" />
+      <li v-for="{ symbol, place } in results" :key="symbol.id">
+        <SymbolCard :symbol="symbol" :place="place" />
       </li>
     </ul>
     <p v-else class="catalog-empty">No matching forms. Try another search or clear your filters.</p>

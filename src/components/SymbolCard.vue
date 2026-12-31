@@ -2,7 +2,7 @@
 import { showToast } from '../toast'
 import type { SymbolMetadata } from '../types/symbol'
 
-const props = defineProps<{ symbol: SymbolMetadata }>()
+const props = defineProps<{ symbol: SymbolMetadata; place?: Pick<SymbolMetadata, 'category' | 'region'> }>()
 const url = import.meta.env.BASE_URL + props.symbol.filePath
 
 async function copy() {
@@ -24,7 +24,7 @@ async function copy() {
         <span class="catalog-art" :style="{ maskImage: `url(${url})` }"></span>
       </span>
       <strong>{{ symbol.name }}</strong>
-      <small>{{ symbol.tifinagh ? symbol.tifinagh + ' ' : '' }}{{ symbol.category }}, {{ symbol.region }}{{ symbol.alsoFoundIn ? ` +${symbol.alsoFoundIn.length} ${symbol.alsoFoundIn.length > 1 ? 'places' : 'place'}` : '' }}</small>
+      <small>{{ symbol.tifinagh ? symbol.tifinagh + ' ' : '' }}{{ (place ?? symbol).category }}, {{ (place ?? symbol).region }}{{ symbol.alsoFoundIn ? ` +${symbol.alsoFoundIn.length} ${symbol.alsoFoundIn.length > 1 ? 'places' : 'place'}` : '' }}</small>
     </a>
     <button class="catalog-copy" :aria-label="`Copy SVG: ${symbol.name}`" @click="copy">Copy</button>
   </article>
