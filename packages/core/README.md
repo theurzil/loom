@@ -90,4 +90,8 @@ The 33 Tifinagh letters follow the standard alphabet of [IRCAM](https://www.irca
 
 The drawings are simplified from books and museum objects, and many of those were recorded by outsiders. If you grew up with a symbol and I got it wrong, [tell me](https://github.com/theurzil/loom/issues).
 
-MIT licensed. Made by [Urzil](https://urzil.com).
+## License
+
+Free to use in your work, paid work too. You just can't sell the symbols themselves, as an icon pack, a font or behind a paywall, and copies of the files must stay free. The full text is in the [Loom Symbols License](https://github.com/theurzil/loom/blob/master/LICENSE). Versions up to 0.3.0 are MIT.
+
+Made by [Urzil](https://urzil.com).

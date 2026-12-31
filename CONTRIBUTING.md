@@ -8,6 +8,8 @@ Add one record in src/data/motifs.ts (Chaouia forms live in chaouia.ts, Tuareg f
 
 Include a reference image only with permission or a compatible licence. Record the creator, licence, attribution and source separately. Code licensing does not grant rights to museum photography.
 
+What you contribute is shared under the same terms as the rest: symbols and records under the [Loom Symbols License](LICENSE), website code under MIT, at the end of the same file.
+
 Before submission, check the SVG parses, the ID is unique, all required metadata is present, and the file path resolves. Compare the preview with the reference and explain simplifications. Run pnpm test and pnpm build. Request review of the geometry, cultural evidence and licensing.
 
 ## Commits and releases
