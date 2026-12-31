@@ -80,8 +80,16 @@ And a lot is still missing: the Mozabites, Siwa, Djerba, the Nafusa mountains, t
 
 ## License
 
-[MIT](LICENSE). Use it for free, commercial work too. The books and museum photos keep their own terms.
+The symbols are free to use under the [Loom Symbols License](LICENSE).
 
-You don't have to say where a symbol comes from when you use it. But it would be nice.
+- **Yes:** art, rugs, tattoos, clothes, prints, logos, websites, apps. Paid work too, and you don't have to ask.
+- **No:** selling the symbols themselves, like an icon pack, a vector pack, a font or anything behind a paywall.
+- **Forks and copies of the files** must stay free, keep this license and link back here.
+
+I didn't make this so someone can sell our own culture back to us.
+
+The website code is MIT, at the end of the same file. Versions up to 0.3.0 came out under MIT and stay that way. The books and museum photos keep their own terms.
+
+You don't have to say where a symbol comes from when you use it in your work. But it would be nice.
 
 Made by [Urzil](https://urzil.com), from the Atlas.
