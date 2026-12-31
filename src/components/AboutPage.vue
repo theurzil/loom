@@ -24,6 +24,7 @@ const sources = [...new Map(symbols.map(symbol => [symbol.source.split(/, (?:vol
     </section>
     <section>
       <h2>Sources</h2>
+      <p>The 33 letters follow the standard Tifinagh alphabet of <a href="https://www.ircam.ma">IRCAM</a>, the Royal Institute of Amazigh Culture in Morocco. Older and Tuareg forms of Tifinagh are not included yet.</p>
       <ul>
         <li v-for="[name, url] in sources" :key="name"><a :href="url">{{ name }}</a></li>
       </ul>

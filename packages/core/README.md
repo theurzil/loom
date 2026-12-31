@@ -54,6 +54,10 @@ cross.certainty      // what the drawing simplifies
 
 The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included, and there are no dependencies.
 
+## Credit
+
+The 33 Tifinagh letters follow the standard alphabet of [IRCAM](https://www.ircam.ma), the Royal Institute of Amazigh Culture in Morocco.
+
 ## Something wrong?
 
 The drawings are simplified from books and museum objects, and many of those were recorded by outsiders. If you grew up with a symbol and I got it wrong, [tell me](https://github.com/theurzil/loom/issues).

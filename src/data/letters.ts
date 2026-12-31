@@ -46,10 +46,10 @@ export const letters: SymbolMetadata[] = alphabet.map(([id, tifinagh, amazighNam
   category: 'Writing',
   region: 'Morocco',
   filePath: `symbols/writing/${id}.svg`,
-  description: `Letter ${index + 1} of 33 in the standard Moroccan Tifinagh alphabet.`,
+  description: `Letter ${index + 1} of 33 in the standard Moroccan Tifinagh alphabet of IRCAM.`,
   interpretation: `Phonetic value [${sound}].`,
   source: `PNM 17.1.100, basic Tifinagh alphabet, annex p. ${index < 27 ? 5 : 6}`,
   sourceUrl: `https://unicode.org/wg2/docs/n2739-1.pdf#page=${index < 27 ? 5 : 6}`,
   certainty: 'Modern standard letterform. The drawing uses a single even stroke.',
-  tags: ['alphabet', 'writing', 'tifinagh', 'neo-tifinagh', sound],
+  tags: ['alphabet', 'writing', 'tifinagh', 'neo-tifinagh', 'ircam', sound],
 }))

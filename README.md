@@ -17,7 +17,7 @@ Then I became a developer, and one day you want to use a pattern from your own c
 So I made the thing I wanted to find:
 
 - **Clean SVGs.** They take your color, they scale, and they work in a logo, a website, a poster, whatever you're building.
-- **Real sources.** Every motif names its region and links to the book, catalogue or museum object behind it. The letters link to the Unicode proposal for Tifinagh.
+- **Real sources.** Every motif names its region and links to the book, catalogue or museum object behind it. The letters follow IRCAM's standard alphabet and link to the Moroccan standard that defines it.
 
 ## "But what does it mean?"
 
@@ -35,7 +35,7 @@ So the rule here is simple. If a source explains a symbol, Loom tells you who sa
 - **Textiles** from the Middle and High Atlas (yes, home gets a mention)
 - **Pottery** from the Rif and Kabylia
 - **Jewelry, leather and metalwork**, including the Agadez cross and Tuareg shield designs from Niger
-- **Tifinagh**, all 33 letters
+- **Tifinagh**, all 33 letters of the standard alphabet by [IRCAM](https://www.ircam.ma), the Royal Institute of Amazigh Culture in Morocco. Tuareg Tifinagh is still missing
 
 ## How to use it
 
