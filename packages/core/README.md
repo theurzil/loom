@@ -10,9 +10,41 @@ Some have a recorded meaning. A lot of them don't, and that's fine. Not everythi
 npm install @loom-icons/core
 ```
 
-## Use a symbol
+## React and Vue
 
-Each symbol is an SVG string. Import only what you need, your bundler drops the rest. It takes the text colour around it.
+Every symbol is a component, so the tattoos, the rugs and the letters all work the same way.
+
+```jsx
+import { AgadesCross, Yaz } from '@loom-icons/core/react'
+
+<Yaz />
+<AgadesCross size={64} stroke={2} color="crimson" />
+```
+
+```vue
+<script setup>
+import { AgadesCross, Yaz } from '@loom-icons/core/vue'
+</script>
+
+<template>
+  <Yaz />
+  <AgadesCross :size="64" :stroke="2" color="crimson" />
+</template>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `size` | `48` | width and height in pixels |
+| `stroke` | `1.5` | line thickness in pixels, the same at any size |
+| `color` | text colour | any CSS colour |
+
+Anything else, like `className` or `onClick`, goes to the `<svg>`. Screen readers skip the symbol unless you give it an `aria-label`.
+
+These are not 16px menu icons. Simple ones like `Yaz` hold up small, but a carpet medallion needs some room.
+
+## Use the raw SVG
+
+Each symbol is also an SVG string. Import only what you need, your bundler drops the rest. It takes the text colour around it.
 
 ```js
 import { yaz, burnous, agadesCross } from '@loom-icons/core'
@@ -20,15 +52,7 @@ import { yaz, burnous, agadesCross } from '@loom-icons/core'
 document.querySelector('#logo').innerHTML = yaz
 ```
 
-```vue
-<span v-html="yaz" />
-```
-
-```jsx
-<span dangerouslySetInnerHTML={{ __html: yaz }} />
-```
-
-Names are the symbol ids in camelCase: `agades-cross` becomes `agadesCross`.
+Names are the symbol ids: `agades-cross` is `agadesCross` as a string and `AgadesCross` as a component.
 
 If the symbol is not just decoration, give its wrapper `role="img"` and an `aria-label`.
 
@@ -52,7 +76,7 @@ cross.interpretation // who explained it, and what they said
 cross.certainty      // what the drawing simplifies
 ```
 
-The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included, and there are no dependencies.
+The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included. There are no dependencies, React and Vue are only needed if you use their components.
 
 ## Credit
 

@@ -8,17 +8,48 @@ const camelCase = id => id.replace(/-(.)/g, (_, letter) => letter.toUpperCase())
 await rm(output, { recursive: true, force: true })
 const js = []
 const types = []
+const components = []
+const componentTypes = []
 for (const { id, name, filePath } of symbols) {
   const source = new URL('../../public/' + filePath, import.meta.url)
   const target = resolve(output, filePath)
   await mkdir(dirname(target), { recursive: true })
   await copyFile(source, target)
+  const key = camelCase(id)
+  const component = key[0].toUpperCase() + key.slice(1)
   const svg = (await readFile(source, 'utf8')).replace(/\s*\n\s*/g, '')
-  js.push(`export const ${camelCase(id)} = ${JSON.stringify(svg)}`)
-  types.push(`/** ${name} */\nexport declare const ${camelCase(id)}: string`)
+  js.push(`export const ${key} = ${JSON.stringify(svg)}`)
+  types.push(`/** ${name} */\nexport declare const ${key}: string`)
+  components.push(`export const ${component} = /* @__PURE__ */ createSymbol('${component}', svgs.${key})`)
+  componentTypes.push(`/** ${name} */\nexport declare const ${component}: LoomSymbol`)
 }
 await writeFile(resolve(output, 'index.js'), js.join('\n') + '\n')
 await writeFile(resolve(output, 'index.d.ts'), types.join('\n') + '\n')
+
+const propTypes = `  /** Width and height in pixels. Default 48. */
+  size?: number
+  /** Line thickness in pixels, the same at any size. Default 1.5. */
+  stroke?: number
+`
+const frameworks = {
+  react: `import type { ForwardRefExoticComponent, RefAttributes, SVGAttributes } from 'react'
+
+export interface LoomProps extends Omit<SVGAttributes<SVGSVGElement>, 'stroke' | 'strokeWidth' | 'width' | 'height' | 'viewBox' | 'children' | 'dangerouslySetInnerHTML'> {
+${propTypes}}
+export type LoomSymbol = ForwardRefExoticComponent<LoomProps & RefAttributes<SVGSVGElement>>
+`,
+  vue: `import type { FunctionalComponent, SVGAttributes } from 'vue'
+
+export interface LoomProps extends /* @vue-ignore */ Omit<SVGAttributes, 'stroke' | 'stroke-width' | 'width' | 'height' | 'viewBox' | 'innerHTML'> {
+${propTypes}}
+export type LoomSymbol = FunctionalComponent<LoomProps>
+`,
+}
+for (const [framework, header] of Object.entries(frameworks)) {
+  await copyFile(new URL(`src/create-${framework}.js`, import.meta.url), resolve(output, `create-${framework}.js`))
+  await writeFile(resolve(output, `${framework}.js`), `import * as svgs from './index.js'\nimport { createSymbol } from './create-${framework}.js'\n\n${components.join('\n')}\n`)
+  await writeFile(resolve(output, `${framework}.d.ts`), `${header}\n${componentTypes.join('\n')}\n`)
+}
 
 const metadata = JSON.stringify(symbols, null, 2)
 const model = await readFile(new URL('../../src/types/symbol.ts', import.meta.url), 'utf8')
