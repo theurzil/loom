@@ -100,6 +100,7 @@ onUnmounted(() => window.removeEventListener('hashchange', navigate))
       <footer class="site-footer">
         <a class="wordmark" :href="home" aria-label="Loom home"><span class="brand-art" aria-hidden="true"></span></a>
         <span>An open-source library of North African visual heritage.</span>
+        <a href="mailto:contact@urzil.com">contact@urzil.com</a>
       </footer>
     </div>
     <Toast />
