@@ -92,6 +92,6 @@ The drawings are simplified from books and museum objects, and many of those wer
 
 ## License
 
-Free to use in your work, paid work too. You just can't sell the symbols themselves, as an icon pack, a font or behind a paywall, and copies of the files must stay free. The full text is in the [Loom Symbols License](https://github.com/theurzil/loom/blob/master/LICENSE). Versions up to 0.3.0 are MIT.
+Free to use in anything you make, paid work too. Just don't sell the symbols themselves. The full text is in the [LICENSE](https://github.com/theurzil/loom/blob/master/LICENSE).
 
 Made by [Urzil](https://urzil.com).
