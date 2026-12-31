@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/theurzil/loom/compare/v0.3.0...v0.4.0) (2026-12-31)
+
+
+### Features
+
+* add a license that keeps the symbols free and not for resale ([#24](https://github.com/theurzil/loom/issues/24)) ([529d990](https://github.com/theurzil/loom/commit/529d9900f8c9f0cfa795855b949ef27926b4b018))
+
 ## [0.3.0](https://github.com/theurzil/loom/compare/v0.2.0...v0.3.0) (2026-12-31)
 
 
