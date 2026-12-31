@@ -1,25 +1,20 @@
 <script setup lang="ts">
-import { onUnmounted, ref } from 'vue'
+import { showToast } from '../toast'
 import type { SymbolMetadata } from '../types/symbol'
 
 const props = defineProps<{ symbol: SymbolMetadata }>()
 const url = import.meta.env.BASE_URL + props.symbol.filePath
-const label = ref('Copy')
-let timer = 0
 
 async function copy() {
   try {
     const response = await fetch(url)
     if (!response.ok) throw Error()
     await navigator.clipboard.writeText(await response.text())
-    label.value = 'Copied'
+    showToast(props.symbol, 'SVG copied')
   } catch {
-    label.value = 'Failed'
+    showToast(props.symbol, 'Could not copy. Open it and use Download SVG.', true)
   }
-  clearTimeout(timer)
-  timer = window.setTimeout(() => { label.value = 'Copy' }, 1600)
 }
-onUnmounted(() => clearTimeout(timer))
 </script>
 
 <template>
@@ -31,6 +26,6 @@ onUnmounted(() => clearTimeout(timer))
       <strong>{{ symbol.name }}</strong>
       <small>{{ symbol.tifinagh ? symbol.tifinagh + ' ' : '' }}{{ symbol.category }}, {{ symbol.region }}</small>
     </a>
-    <button class="catalog-copy" :aria-label="`${label} SVG: ${symbol.name}`" @click="copy">{{ label }}</button>
+    <button class="catalog-copy" :aria-label="`Copy SVG: ${symbol.name}`" @click="copy">Copy</button>
   </article>
 </template>

@@ -4,8 +4,10 @@ import AboutPage from './components/AboutPage.vue'
 import Editor from './components/Editor.vue'
 import SymbolCard from './components/SymbolCard.vue'
 import SymbolGallery from './components/SymbolGallery.vue'
+import Toast from './components/Toast.vue'
 import { symbols } from './data/symbols'
 import './styles/gallery.css'
+import './styles/toast.css'
 
 const route = ref(location.hash)
 const base = import.meta.env.BASE_URL
@@ -96,5 +98,6 @@ onUnmounted(() => window.removeEventListener('hashchange', navigate))
         <span>An open-source library of North African visual heritage.</span>
       </footer>
     </div>
+    <Toast />
   </div>
 </template>

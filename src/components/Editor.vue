@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import type { SymbolMetadata } from '../types/symbol'
+import { showToast } from '../toast'
 import RangeSlider from './RangeSlider.vue'
 
 const props = defineProps<{ item: SymbolMetadata }>()
@@ -96,9 +97,9 @@ async function copy(format: string) {
     : output.value
   try {
     await navigator.clipboard.writeText(code)
-    notice.value = format + ' copied.'
+    showToast(props.item, short ? `${format} component copied` : `${format} copied`)
   } catch {
-    notice.value = 'Clipboard unavailable. Use Download SVG.'
+    showToast(props.item, 'Could not copy. Use Download SVG.', true)
   }
 }
 
@@ -124,7 +125,7 @@ function download() {
         <button class="primary" :disabled="!paths" @click="download">Download SVG</button>
         <button v-for="format in formats" :key="format" :disabled="!paths" @click="copy(format)">Copy {{ format }}</button>
       </div>
-      <p class="editor-notice" role="status">{{ notice }}</p>
+      <p v-if="notice" class="editor-notice" role="alert">{{ notice }}</p>
     </div>
     <div class="controls">
       <fieldset v-if="mode === 'Pattern'">
