@@ -47,13 +47,14 @@ So the rule here is simple. If a source explains a symbol, Loom tells you who sa
 npm install @loom-icons/core
 ```
 
-```js
-import { yaz, burnous, agadesCross } from '@loom-icons/core'
+```jsx
+import { AgadesCross, Yaz } from '@loom-icons/core/react' // or /vue
 
-document.querySelector('#logo').innerHTML = yaz
+<Yaz />
+<AgadesCross size={64} stroke={2} color="crimson" />
 ```
 
-That's it. More examples in the [package README](packages/core/README.md).
+That's it. No framework? Every symbol is also a plain SVG string and a file. More examples in the [package README](packages/core/README.md).
 
 ## Run it on your machine
 

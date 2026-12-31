@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import type { SymbolMetadata } from '../types/symbol'
+import { showToast } from '../toast'
 import RangeSlider from './RangeSlider.vue'
 
 const props = defineProps<{ item: SymbolMetadata }>()
@@ -72,17 +73,33 @@ const tileUrl = computed(() => `url("data:image/svg+xml,${encodeURIComponent(til
 const output = computed(() => mode.value === 'Icon' ? icon.value : tile.value)
 const formats = computed(() => mode.value === 'Icon' ? ['SVG', 'Vue', 'React'] : ['SVG', 'CSS'])
 
+// The package component, when size, stroke width and colour are the only edits.
+function component(format: string) {
+  const simple = (Object.keys(defaults) as (keyof typeof defaults)[])
+    .every(key => ['size', 'width', 'stroke'].includes(key) || o[key] === defaults[key])
+  if (!simple || !o.width) return
+  const name = ('-' + props.item.id).replace(/-(.)/g, (_, letter) => letter.toUpperCase())
+  const stroke = +(o.width * o.size / 88).toFixed(2)
+  const color = o.stroke === defaults.stroke ? '' : ` color="${o.stroke}"`
+  const importLine = `import { ${name} } from '@loom-icons/core/${format.toLowerCase()}'`
+  return format === 'Vue'
+    ? `<script setup>\n${importLine}\n<\/script>\n\n<template>\n  <${name} :size="${o.size}" :stroke="${stroke}"${color} />\n</template>`
+    : `${importLine}\n\n<${name} size={${o.size}} stroke={${stroke}}${color} />`
+}
+
 async function copy(format: string) {
   const jsx = output.value.replace(/ ([a-z]+)-([a-z])([a-z]*)=/g, (_, a, b, c) => ` ${a}${b.toUpperCase()}${c}=`)
-  const code = format === 'Vue' ? `<template>\n${output.value}\n</template>`
+  const short = format === 'Vue' || format === 'React' ? component(format) : undefined
+  const code = short ? short
+    : format === 'Vue' ? `<template>\n${output.value}\n</template>`
     : format === 'React' ? `export default function LoomSymbol() {\n  return (\n${jsx}\n  )\n}`
     : format === 'CSS' ? `background-image: ${tileUrl.value};`
     : output.value
   try {
     await navigator.clipboard.writeText(code)
-    notice.value = format + ' copied.'
+    showToast(props.item, short ? `${format} component copied` : `${format} copied`)
   } catch {
-    notice.value = 'Clipboard unavailable. Use Download SVG.'
+    showToast(props.item, 'Could not copy. Use Download SVG.', true)
   }
 }
 
@@ -108,7 +125,7 @@ function download() {
         <button class="primary" :disabled="!paths" @click="download">Download SVG</button>
         <button v-for="format in formats" :key="format" :disabled="!paths" @click="copy(format)">Copy {{ format }}</button>
       </div>
-      <p class="editor-notice" role="status">{{ notice }}</p>
+      <p v-if="notice" class="editor-notice" role="alert">{{ notice }}</p>
     </div>
     <div class="controls">
       <fieldset v-if="mode === 'Pattern'">
