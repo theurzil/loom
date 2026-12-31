@@ -3,7 +3,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/loom/',
+  // GitHub Pages lives under /loom/, loomicons.com sets VITE_BASE_PATH=/
+  base: process.env.VITE_BASE_PATH || '/loom/',
   plugins: [
     vue(),
     {
