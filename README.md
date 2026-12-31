@@ -1,6 +1,6 @@
 # Loom
 
-[Website](https://theurzil.github.io/loom/) · [npm](https://www.npmjs.com/package/@loom-icons/core)
+[Website](https://loomicons.com/) · [npm](https://www.npmjs.com/package/@loom-icons/core)
 
 *Or: how I got tired of seeing my own culture sold as "tribal vector pack, free download"*
 
