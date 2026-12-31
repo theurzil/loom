@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M44 8 80 44 44 80 8 44ZM44 16 72 44 44 72 16 44ZM44 32 56 44 44 56 32 44Z"/>
+  <path d="M44 8 80 44 44 80 8 44ZM44 16 72 44 44 72 16 44ZM44 34 54 44 44 54 34 44Z"/>
   <path d="M44 24 64 44 44 64 24 44ZM44 29 59 44 44 59 29 44Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
   <circle cx="44" cy="44" r="3" fill="currentColor" stroke="none"/>
 </svg>
