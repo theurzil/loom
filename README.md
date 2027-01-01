@@ -6,28 +6,39 @@
 
 ![Twelve symbols from Loom, including a Chaouia burnous tattoo, an Agadez cross and the letter yaz](docs/preview.svg)
 
-Loom is a library of real Amazigh symbols. Clean SVGs you can drop into your designs, and each one tells you where it comes from.
+162 real Amazigh symbols, from tattoos, rugs, pottery, jewelry and our letters. Clean SVGs, free to use, and each one tells you where it comes from.
 
 ## The why behind it
 
-I'm from the Atlas mountains. I grew up around this stuff, the patterns, the shapes, all of it. It was just there, part of normal life, and I loved it long before I knew what an SVG was.
+I'm from the Atlas mountains, and the first library I ever saw was my grandmother.
 
-Then I became a developer, and one day you want to use a pattern from your own culture in a design. So you search for it. And what do you get? Blurry screenshots, stock packs called "ethnic", and that one chart telling you this zigzag means water and that diamond means fertility. Who said that? Where? Nobody knows, but the chart looks very confident.
+She had tattoos on her hands and on her cheeks, and I used to hear the stories behind them. The poets had theirs too. Nobody handed me a book and told me "here, this is your culture, read it". I got it by living in it. It was on the walls, on the rugs, in the patterns, in the music, everywhere I looked. You don't study it, you grow up inside it.
 
-So I made the thing I wanted to find:
+That's how I see Amazigh culture. We do write, we even have our own alphabet, but most of it was always shared more than written. It passes through what people do: the poems, the songs, the way a rug is made, the way a door is carved. One generation hands it to the next, and the next one adds its own touch.
 
-- **Clean SVGs.** They take your color, they scale, and they work in a logo, a website, a poster, whatever you're building.
-- **Real sources.** Every motif names its region and links to the book, catalogue or museum object behind it. The letters follow IRCAM's standard alphabet and link to the Moroccan standard that defines it.
+And when you don't have paper, you use what you have. Wool, clay, wood, silver, your own skin. People put their stories on the things they used every day, so the rug you sit on is also somebody telling you something.
+
+Then I became a developer and went looking for those symbols online. I found blurry screenshots and a "tribal vector pack". My grandmother deserves better than that.
+
+So I made Loom.
 
 ## "But what does it mean?"
 
-Honestly? Sometimes nothing. And that's fine.
+It means something. Somebody sat there for hours to weave it, or let a needle go through their face for it. You don't do that for nothing.
 
-Not everything has to have a meaning. Sometimes a pattern is there because someone made it, and it was beautiful. This is art. Nobody asks a flower on a plate to explain itself, but somehow every Amazigh diamond has to be a secret message.
+The sad part is that we don't always know what anymore. The same shape can say one thing in the Atlas and another one in Kabylia or the Aurès, and a lot of the people who could tell us are gone. A lot of the books were written by visitors, who wrote down what they understood, and sometimes that's not much.
 
-And it's not just me saying it. Two researchers who studied Chaouia tattoos in the Aurès, back in the 1930s, wrote that some marks were made to heal or protect, and the others were decoration. Only decoration.
+So when a symbol says "Unknown" here, read it as "we lost this one, help me find it". It doesn't mean it's empty. And when someone did explain it, I tell you who said it, so you can judge for yourself. I won't invent a meaning just to fill the box, because then your kids will learn my nonsense as history.
 
-So the rule here is simple. If a source explains a symbol, Loom tells you who said it. If nobody did, it says "Unknown". I'd rather leave it empty than make up a nice story.
+## Your turn
+
+Our ancestors didn't keep this alive by putting it behind glass. Everyone took it, used it, and added something. We can do the same, just with SVGs and worse posture.
+
+So if you know one of these from home, tell me. Ask your grandmother, your aunt, the old man who never stops talking at the souk. What do they call it? Who wore it? When? One sentence from them is worth more to me than a whole page from someone who was just passing by.
+
+You don't need to know how to code. [Open an issue](https://github.com/theurzil/loom/issues) or write to me at [contact@urzil.com](mailto:contact@urzil.com). A phone picture of a rug is already a good start.
+
+This is small for now. I hope it grows the way the culture did, from one hand to the next.
 
 ## What's inside
 
@@ -36,7 +47,7 @@ So the rule here is simple. If a source explains a symbol, Loom tells you who sa
 - **Pottery** from Kabylia and the Rif, including the marks of the Beni Urriaguel, plus a vase from Tiddis in Algeria that is about 2,300 years old
 - **Doors, walls and a minbar** from the Anti-Atlas and Kabylia
 - **Jewelry, leather and metalwork**, including the Agadez cross and Tuareg shield designs from Niger, and fibulae from Tiznit and Haha
-- **Tifinagh**, all 33 letters of the standard alphabet by [IRCAM](https://www.ircam.ma), the Royal Institute of Amazigh Culture in Morocco. Tuareg Tifinagh is still missing
+- **Tifinagh**, all 33 letters of the standard alphabet by [IRCAM](https://www.ircam.ma), the Royal Institute of Amazigh Culture in Morocco
 
 Some figures show up in more than one place. When I could check it, the symbol's page says where else, with the source for each place.
 
@@ -72,11 +83,9 @@ pnpm build    # type check and production build
 
 ## I probably got something wrong
 
-The drawings are simplified versions of the originals, and each record says what changed. A lot of the sources were written by outsiders, some of them in colonial times, so take their explanations as one point of view.
+I redrew everything from books and museum pieces, so the drawings are simpler than the originals. Each symbol links to its source, so you can compare. If yours is different, I trust you more than the book, to be honest.
 
-If you grew up with one of these and you know better than the book, please [open an issue](https://github.com/theurzil/loom/issues). I trust you more than the book, to be honest.
-
-And a lot is still missing: the Mozabites, Siwa, Djerba, the Nafusa mountains, the Canary Islands and more. If you have a good source, I want it in. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+And a lot is still missing: the Mozabites, Siwa, Djerba, the Nafusa mountains, the Canary Islands, Tuareg Tifinagh and more. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add one.
 
 ## License
 
