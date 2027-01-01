@@ -10,7 +10,7 @@ These symbols carry stories, and a lot of those stories were told, not written. 
 npm install @loom-icons/core
 ```
 
-## React and Vue
+## React, Vue and Astro
 
 Every symbol is a component, so the tattoos, the rugs and the letters all work the same way.
 
@@ -31,6 +31,16 @@ import { AgadesCross, Yaz } from '@loom-icons/core/vue'
   <AgadesCross :size="64" :stroke="2" color="crimson" />
 </template>
 ```
+
+```astro
+---
+import { AgadesCross, Yaz } from '@loom-icons/core/astro'
+---
+<Yaz />
+<AgadesCross size={64} stroke={2} color="crimson" />
+```
+
+In Astro it's plain SVG in the page, no JavaScript.
 
 | Prop | Default | |
 |---|---|---|
@@ -80,7 +90,7 @@ chessboard.region      // 'Kabylia, Algeria'
 chessboard.alsoFoundIn // the same figure elsewhere: [{ category: 'Pottery', region: 'Al Hoceima, Rif, Morocco', source, sourceUrl }]
 ```
 
-The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included. There are no dependencies, React and Vue are only needed if you use their components.
+The same data is in `@loom-icons/core/metadata.json`. TypeScript types are included. There are no dependencies, React, Vue and Astro are only needed if you use their components.
 
 ## Credit
 

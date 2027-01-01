@@ -1,0 +1,8 @@
+---
+const { svg, size = 48, stroke = 1.5, ...props } = Astro.props
+const html = svg.slice(svg.indexOf('>') + 1, -'</svg>'.length)
+const label = props['aria-label'] ? { role: 'img' } : { 'aria-hidden': 'true' }
+// Symbols are drawn on an 88 unit square. This keeps the line at `stroke` pixels.
+const width = Number(stroke) * 88 / Number(size)
+---
+<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width={width} {...label} {...props} set:html={html} />

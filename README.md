@@ -62,7 +62,7 @@ npm install @loom-icons/core
 ```
 
 ```jsx
-import { AgadesCross, Yaz } from '@loom-icons/core/react' // or /vue
+import { AgadesCross, Yaz } from '@loom-icons/core/react' // or /vue, or /astro
 
 <Yaz />
 <AgadesCross size={64} stroke={2} color="crimson" />

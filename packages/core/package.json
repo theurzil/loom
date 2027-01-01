@@ -9,6 +9,8 @@
     "svg",
     "react",
     "vue",
+    "astro",
+    "astro-component",
     "symbols",
     "patterns",
     "morocco",
@@ -43,6 +45,10 @@
       "types": "./dist/vue.d.ts",
       "default": "./dist/vue.js"
     },
+    "./astro": {
+      "types": "./dist/astro.d.ts",
+      "default": "./dist/astro.js"
+    },
     "./metadata": {
       "types": "./dist/metadata.d.ts",
       "default": "./dist/metadata.js"
@@ -51,10 +57,14 @@
     "./symbols/*": "./dist/symbols/*"
   },
   "peerDependencies": {
+    "astro": ">=5",
     "react": ">=18",
     "vue": ">=3.3"
   },
   "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },
