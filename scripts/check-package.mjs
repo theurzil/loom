@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { access, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -40,3 +41,10 @@ for (const [framework, render] of Object.entries(renderers)) {
     assert.doesNotMatch(custom, /aria-hidden/)
   })
 }
+
+test('astro has the same components', async () => {
+  const dist = new URL('../packages/core/dist/', import.meta.url)
+  const names = [...(await readFile(new URL('astro.js', dist), 'utf8')).matchAll(/as (\w+) \} from '\.\/(.+)'/g)]
+  assert.deepEqual(names.map(([, name]) => name).sort(), Object.keys(react).sort())
+  for (const [, , file] of names) await access(new URL(file, dist))
+})
