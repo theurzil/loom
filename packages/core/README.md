@@ -4,7 +4,7 @@ Real Amazigh symbols for your designs. Tattoos, textiles, pottery, jewelry and T
 
 I'm from the Atlas mountains and I grew up around these patterns. I got tired of finding them in "tribal" packs that never say who made them or where, so here every symbol comes with its region and its source.
 
-Some have a recorded meaning. A lot of them don't, and that's fine. Not everything needs one, this is art. When nobody wrote a meaning down, the record says "Unknown" instead of making one up.
+These symbols carry stories, and a lot of those stories were told, not written. When someone did write one down, the record says who. When it says "Unknown", it means we lost it, not that it's empty. If you know it from home, [tell me](https://github.com/theurzil/loom/issues).
 
 ```sh
 npm install @loom-icons/core
