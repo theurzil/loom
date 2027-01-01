@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/theurzil/loom/compare/v0.4.0...v0.5.0) (2027-01-01)
+
+
+### Features
+
+* support Astro components ([#27](https://github.com/theurzil/loom/issues/27)) ([e772ac4](https://github.com/theurzil/loom/commit/e772ac4ef026d22c94c6e8c2df501fcac992a187))
+
 ## [0.4.0](https://github.com/theurzil/loom/compare/v0.3.0...v0.4.0) (2026-12-31)
 
 
